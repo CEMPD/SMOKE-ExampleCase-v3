@@ -12,7 +12,7 @@ In this example, you'll run SMOKE for the nonpoint sector "rwc". This sector con
 To get started, source the directory definitions script:
 
 ```
-source <directory where Example Case data was downloaded to>/smoke_example_case/2018gg_18j/scripts/directory_definitions.csh
+source <directory where Example Case data was downloaded to>/smoke_example_case_v3/2022he_cb6_22m/scripts/directory_definitions.csh
 ```
 
 Now switch into the directory containing the nonpoint sector run scripts:
@@ -30,22 +30,23 @@ ls
 The above command should list the following:
 
 ```
-Annual_afdust_12US1_2018gg_18j.csh
-Annual_afdust_adj_12US1_2018gg_18j.csh
-Annual_np_oilgas_12US1_2018gg_18j.csh
-Annual_np_solvents_12US1_2018gg_18j.csh
-Annual_rail_12US1_2018gg_18j.csh
-Annual_rwc_12US1_2018gg_18j.csh
-Monthly_fertilizer_12US1_2018gg_18j.csh
-Monthly_livestock_12US1_2018gg_18j.csh
-Monthly_nonpt_12US1_2018gg_18j.csh
-Monthly_nonroad_12US1_2018gg_18j.csh
+Annual_afdust_12US1_2022he_cb6_22m.csh
+Annual_afdust_adj_12US1_2022he_cb6_22m.csh
+Annual_nonpt_12US1_2022he_cb6_22m.csh
+Annual_np_oilgas_12US1_2022he_cb6_22m.csh
+Annual_np_solvents_12US1_2022he_cb6_22m.csh
+Annual_openburn_12US1_2022he_cb6_22m.csh
+Annual_rail_12US1_2022he_cb6_22m.csh
+Annual_rwc_12US1_2022he_cb6_22m.csh
+Monthly_fertilizer_12US1_2022he_cb6_22m.csh
+Monthly_livestock_12US1_2022he_cb6_22m.csh
+Monthly_nonroad_12US1_2022he_cb6_22m.csh
 ```
 
 Each nonpoint sector has a separate run script. To run the RWC sector script:
 
 ```
-./Annual_rwc_12US1_2018gg_18j.csh
+././Annual_rwc_12US1_2022he_cb6_22m.csh
 ```
 
 As the script runs, you'll see many messages scroll on the screen. Some of these messages are checks that the script is doing on the input files, like checking for duplicate records in cross-reference files. You'll also see the individual SMOKE programs being run. For the RWC sector, the following SMOKE programs need to be run:
@@ -64,13 +65,10 @@ After running all the SMOKE programs, the run script analyzes the log files prod
 ```
 Finished getting data
 Classifying message types...
-Total number of known messages: 468
+Total number of known messages: 384
 Total number of unknown messages: 0
 Level 1 analysis...
 Finished classifying message types
 Testing for exit priority <=  1
 All message priorities >  1
-The script has completed successfully!
 ```
-
-**NOTE:** Although `Annual_np_oilgas_12US1_2018gg_18j.csh` is provided in the SMOKE Example Case, executing this script will eventually failed due to no nonpoint Oil and Gas emission sources in the model domain of the Example Case.

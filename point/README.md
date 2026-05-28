@@ -16,7 +16,7 @@ First, source the directory definitions script:
 
 
 ```
-> source <directory where Example Case data was downloaded to>/smoke_example_case/2018gg_18j/scripts/directory_definitions.csh
+> source <directory where Example Case data was downloaded to>/smoke_example_case_v3/2022he_cb6_22m/scripts/directory_definitions.csh
 ```
 
 Now switch into the directory containing the point sector run scripts:
@@ -34,14 +34,14 @@ Run the ls command to see a list of scripts in this directory:
 The above command should list the following:
 
 ```
-Annual_airports_daily_12US1_2018gg_18j.csh
-Annual_airports_onetime_12US1_2018gg_18j.csh
+Annual_airports_daily_12US1_2022he_cb6_22m.csh
+Annual_airports_onetime_12US1_2022he_cb6_22m.csh
 ```
 
 The onetime script always needs to be run first for any point sector, so go ahead and run the onetime script for airports:
 
 ```
-> ./Annual_airports_onetime_12US1_2018gg_18j.csh
+> ./Annual_airports_onetime_12US1_2022he_cb6_22m.csh
 ```
 
 The script will run the SMOKE programs Smkinven, Spcmat, Grdmat, and Smkreport. When Grdmat runs, it won't use spatial surrogates but instead assigns sources to grid cells based on the source's coordinates.
@@ -51,7 +51,7 @@ Similar to the nonpoint sectors, the log analyzer will check for any errors and 
 ```
 Finished getting data
 Classifying message types...
-Total number of known messages: 40
+Total number of known messages: 47
 Total number of unknown messages: 0
 Level 1 analysis...
 Finished classifying message types
@@ -62,10 +62,10 @@ All message priorities >  1
 Next, run the daily script for airports:
 
 ```
-> ./Annual_airports_daily_12US1_2018gg_18j.csh
+> ./Annual_airports_daily_12US1_2022he_cb6_22m.csh
 ```
 
-This script runs Temporal and Smkmerge. The airports sector uses "week" temporal handling so Smkmerge is run for Monday, August 6 through Sunday, August 12, 2018.
+This script runs Temporal and Smkmerge. The airports sector uses "all" temporal handling so Smkmerge is run for every day from January 1, 2022 to January 31, 2022.
 
 The outputs from the airports sector are located in the directory $CASE_ROOT/premerged/airports and are similar to previous nonpoint outputs since the emissions are not elevated.
 
@@ -78,13 +78,11 @@ The outputs from the airports sector are located in the directory $CASE_ROOT/pre
 ```
 
 ```
-emis_mole_airports_20180806_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-emis_mole_airports_20180807_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-emis_mole_airports_20180808_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-emis_mole_airports_20180809_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-emis_mole_airports_20180810_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-emis_mole_airports_20180811_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-emis_mole_airports_20180812_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
+emis_mole_airports_20220101_12LISTOS_cmaq_cb6ae7_2022he_cb6_22m.ncf
+emis_mole_airports_20220102_12LISTOS_cmaq_cb6ae7_2022he_cb6_22m.ncf
+...
+emis_mole_airports_20220130_12LISTOS_cmaq_cb6ae7_2022he_cb6_22m.ncf
+emis_mole_airports_20220131_12LISTOS_cmaq_cb6ae7_2022he_cb6_22m.ncf
 ```
 
 These ground-level emissions will be merged with the other non-elevated emissions in a later merge step.
@@ -103,7 +101,7 @@ Processing steps for ptnonipm are similar to other point sectors. Make sure you'
 ```
 
 ```
-> ./Annual_ptnonipm_onetime_12US1_2018gg_18j.csh
+> ./Annual_ptnonipm_onetime_12US1_2022he_cb6_22m.csh
 ```
 
 The script will run the SMOKE programs Smkinven, Spcmat, Grdmat, Smkreport, and Elevpoint.
@@ -111,7 +109,7 @@ The script will run the SMOKE programs Smkinven, Spcmat, Grdmat, Smkreport, and 
 The SMOKE program Elevpoint is used to specify which point sources should be treated as elevated. This process is controlled by the PELVCONFIG configuration file. Scroll through the ptnonipm onetime script to find the setting for PELVCONFIG:
 
 ```
-> more Annual_ptnonipm_onetime_12US1_2018gg_18j.csh
+> more Annual_ptnonipm_onetime_12US1_2022he_cb6_22m.csh
 ```
 
 ```
@@ -126,7 +124,7 @@ The PELVCONFIG file is located in the $GE_DAT/point directory.
 
 ```
 #Copied from version 1 of dataset pelvconfig_seca_c3 on Fri Apr 17 13:13:04 EDT 2020
-#EXPORT_DATE=Tue Feb 09 11:01:54 EST 2021
+#EXPORT_DATE=Fri Apr 04 12:31:55 EDT 2025
 #EXPORT_VERSION_NAME=Initial Version
 #EXPORT_VERSION_NUMBER=0
 
@@ -144,14 +142,14 @@ Since the ptnonipm onetime run script ran the Elevpoint program, this means that
 For now, the only output in the ptnonipm smoke_out directory is the stack groups file that Elevpoint just created:
 
 ```
-> ls $CASE_ROOT/smoke_out/2018gg_18j/12LISTOS/cmaq_cb6ae7/ptnonipm/
+>  ls $CASE_ROOT/smoke_out/2022he_cb6_22m/12LISTOS/cmaq_cb6ae7/ptnonipm/
 ```
 
 ```
-stack_groups_ptnonipm_12LISTOS_2018gg_18j.ncf
+stack_groups_ptnonipm_12LISTOS_2022he_cb6_22m.ncf
 ```
 
-The stack groups file is a list of elevated point sources (16,872 for the model domain in this Example Case) with coordinates, stack parameters, and grid cell assignments for each source.
+The stack groups file is a list of elevated point sources (19,393 for the training domain) with coordinates, stack parameters, and grid cell assignments for each source.
 
 After running the onetime programs for the ptnonipm sector, let's run the daily programs. If you've switched directories, return to the point sector run scripts directory and then run the ptnonipm daily script:
 
@@ -160,65 +158,26 @@ After running the onetime programs for the ptnonipm sector, let's run the daily 
 ```
 
 ```
-> ./Annual_ptnonipm_daily_12US1_2018gg_18j.csh
+> ./Annual_ptnonipm_daily_12US1_2022he_cb6_22m.csh
 ```
 
-The ptnonipm daily script will run the SMOKE programs Temporal and Smkmerge. The ptnonipm sector uses the Monday-weekday-Saturday-Sunday (mwdss) temporal approach, which is the same as the nonpoint sectors. This means that Smkmerge was run for Monday, August 6, 2018, Tuesday the 7th, Saturday the 11th, and Sunday the 12th.
+The ptnonipm daily script will run the SMOKE programs Temporal and Smkmerge. The ptnonipm sector uses the Monday-weekday-Saturday-Sunday (mwdss) temporal approach and with RUN_HOLIDAYS = Y, which is the same as the nonroad sector you ran previously. This means that Smkmerge was run for holidays (January 1 and 2), Monday, January 3, 2022, Tuesday the 4th, Saturday the 8th, and Sunday the 9th.
 
-Unlike previous sectors, Smkmerge hasn't created any files in the premerged directory $CASE_ROOT/premerged/ptnonipm/. Instead, the emissions are output to inline emissions files in the smoke_out directory: 
-
-```
-ls $CASE_ROOT/smoke_out/2018gg_18j/12LISTOS/cmaq_cb6ae7/ptnonipm/
-```
+Unlike previous sectors, Smkmerge hasn't created any files in the premerged directory $CASE_ROOT/premerged/ptnonipm/. Instead, the emissions are output to inline emissions files in the smoke_out directory:
 
 ```
-inln_mole_ptnonipm_20180806_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-inln_mole_ptnonipm_20180807_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-inln_mole_ptnonipm_20180811_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-inln_mole_ptnonipm_20180812_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-stack_groups_ptnonipm_12LISTOS_2018gg_18j.ncf
+ls $CASE_ROOT/smoke_out/2022he_cb6_22m/12LISTOS/cmaq_cb6ae7/ptnonipm/
+```
+
+```
+inln_mole_ptnonipm_20220101_12LISTOS_cmaq_cb6ae7_2022he_cb6_22m.ncf
+inln_mole_ptnonipm_20220102_12LISTOS_cmaq_cb6ae7_2022he_cb6_22m.ncf
+inln_mole_ptnonipm_20220103_12LISTOS_cmaq_cb6ae7_2022he_cb6_22m.ncf
+inln_mole_ptnonipm_20220104_12LISTOS_cmaq_cb6ae7_2022he_cb6_22m.ncf
+inln_mole_ptnonipm_20220108_12LISTOS_cmaq_cb6ae7_2022he_cb6_22m.ncf
+inln_mole_ptnonipm_20220109_12LISTOS_cmaq_cb6ae7_2022he_cb6_22m.ncf
+stack_groups_ptnonipm_12LISTOS_2022he_cb6_22m.ncf
 ```
 
 In addition to the stack groups file created by Elevpoint, now the directory contains an inline emissions file (inln_mole_ptnonipm_*) for each of the four days that Smkmerge ran. These files contain hourly speciated emissions for each source listed in the stack groups file. When used as inputs to CMAQ, the air quality model can calculate plume rise based on the data in the stack groups file and appropriately allocate the hourly emissions to each model layer.
 
-
-## Example Case: Processing Oil & Gas Point Sector as layered, gridded emissions
-This example case assumes that Oil & Gas point sectors had been processed for inline plume rise treatment in the photochemical model such as CMAQ (i.e., `Annual_pt_oilgas_onetime_12US1_2018gg_18j.csh` and then `Annual_pt_oilgas_daily_12US1_2018gg_18j.csh` were run).
-
-As an alternative to processing Oil & Gas point source emissions for inline plume rise treatment, SMOKE can handle plume rise calculation using the Laypoint program to create layered, gridded emission files:
-
-```
-> cd $CASESCRIPTS/point
-```
-
-```
-> ./Annual_pt_oilgas_3d_onetime_12US1_2018gg_18j.csh
-```
-
-Similar to the inline approach, the 3d_onetime script will run Smkinven, Spcmat, Grdmat, Smkreport, and Elevpoint for the oil & gas sector point source emissions.
-
-After the onetime script is complete, you'll see that Elevpoint has created the stack groups output file in the sector-specific smoke_out subdirectory:
-
-```
-> ls $CASE_ROOT/smoke_out/2018gg_18j/12LISTOS/cmaq_cb6ae7/pt_oilgas_3d/
-```
-
-```
-stack_groups_pt_oilgas_3d_12LISTOS_2018gg_18j.ncf
-```
-
-Now run the pt_oilgas_3d daily script:
-
-```
-> ./Annual_pt_oilgas_3d_daily_12US1_2018gg_18j.csh
-```
-
-This pt_oilgas_3d script calls the Laypoint program. Unlike the inline approach, output files are created under the $CASE_ROOT/premerged directory as layered, gridded emission files:
-
-```
-> ls $CASE_ROOT/premerged/pt_oilgas_3d/
-```
-
-```
-emis_mole_pt_oilgas_3d_20180807_12LISTOS_cmaq_cb6ae7_2018gg_18j.ncf
-```
