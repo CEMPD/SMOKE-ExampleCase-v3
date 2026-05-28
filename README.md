@@ -47,10 +47,10 @@ To run this Example Case and its components, users have to follow the next steps
 2. Unzip Example Case data:  
 ```
 cd <directory where Example Case data was downloaded to>/
-tar -xvzf smoke_example_case.June2026.tar.gz
+tar -xvzf smoke_example_case_v3.June2026.tar.gz
 cd smoke_example_case
 ```
-All Example Case data is now extracted to sub-folder `smoke_example_case` that contains all input data and SMOKE run scripts
+All Example Case data is now extracted to sub-folder `smoke_example_case_v3` that contains all input data and SMOKE run scripts
 
 3. Examine content of Example Case
 ```
@@ -70,10 +70,10 @@ In case where the precompiled SMOKE executable programs included in this Example
 
 4. Customize SMOKE Example Case setup for new system
 ```
-cd smoke_example_case/2018gg_18j/scripts/
+cd smoke_example_case_v3/2022he_cb6_22m/scripts
 vim directory_definitions.csh
 ```
-Modify the setting of `INSTALL_DIR` to point to the correct path for your system under which all data from SMOKE Example Case was extracted to (i.e. `<directory where Example Case data was downloaded to>/smoke_example_case`)  
+Modify the setting of `INSTALL_DIR` to point to the correct path for your system under which all data from SMOKE Example Case was extracted to (i.e. `<directory where Example Case data was downloaded to>/smoke_example_case_v3`)  
 
 Settings for other paths could remain unchanged. Refer to [Customizing EMP setups for new system](https://github.com/CEMPD/SMOKE/wiki/A.-Overall-Instructions-on-Running-SMOKE-using-EPA's-Emissions-Modeling-Platforms#customizing-emp-setups-for-new-system) for descriptions of other settings in `directory_definitions.csh` script
 
