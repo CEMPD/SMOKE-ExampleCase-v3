@@ -93,7 +93,7 @@ These ground-level emissions will be merged with the other non-elevated emission
 Processing steps for ptnonipm are similar to other point sectors. Make sure you're in the point sector run scripts directory and then run the ptnonipm onetime script:
 
 ```
-> source <directory where Example Case data was downloaded to>/smoke_example_case/2018gg_18j/scripts/directory_definitions.csh
+> source <directory where Example Case data was downloaded to>/smoke_example_case_v3/2022he_cb6_22m/scripts/directory_definitions.csh
 ```
 
 ```
