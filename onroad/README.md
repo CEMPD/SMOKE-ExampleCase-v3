@@ -30,7 +30,7 @@ eftables
 ```
 
 
-The `eftables` directory contains the emission factors created by MOVES. For the training, we're using emission factors for a single state (New York), with seven representative counties within that state, and a single representative month (1 = winter).
+The `eftables` directory contains the emission factors created by MOVES. For this example case, we're using emission factors for a single state (New York), with seven representative counties within that state, and a single representative month (1 = winter).
 
 ```
 > ls eftables

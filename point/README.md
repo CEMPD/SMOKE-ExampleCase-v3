@@ -149,7 +149,7 @@ For now, the only output in the ptnonipm smoke_out directory is the stack groups
 stack_groups_ptnonipm_12LISTOS_2022he_cb6_22m.ncf
 ```
 
-The stack groups file is a list of elevated point sources (19,393 for the training domain) with coordinates, stack parameters, and grid cell assignments for each source.
+The stack groups file is a list of elevated point sources (19,393 for the domain in this example case) with coordinates, stack parameters, and grid cell assignments for each source.
 
 After running the onetime programs for the ptnonipm sector, let's run the daily programs. If you've switched directories, return to the point sector run scripts directory and then run the ptnonipm daily script:
 
