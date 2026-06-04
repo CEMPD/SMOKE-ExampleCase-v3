@@ -9,7 +9,7 @@ In this example case, the CMAQ inputs produced per day are:
 + One file of gridded, low-level emissions data
 + Multiple files containing inline point source emissions data
 
-Entire dataset including SMOKE run scripts for this Example Case could be downloaded from [Google Drive](https://drive.google.com/file/d/1PsxZAhui7sbSt3Qx_mN1I41q936JfiwT/view?usp=sharing)
+Entire dataset including SMOKE run scripts for this Example Case could be downloaded from [Google Drive](https://drive.google.com/file/d/1C8euCzvgv7CSlaL75hRH2U0NTOyYNeQ_/view?usp=sharing)
 
 List of sectors covered in this Example Case:
 
@@ -47,8 +47,8 @@ To run this Example Case and its components, users have to follow the next steps
 2. Unzip Example Case data:  
 ```
 cd <directory where Example Case data was downloaded to>/
-tar -xvzf smoke_example_case_v3.June2026.tar.gz
-cd smoke_example_case
+tar -xvzf smoke_example_case_v3.June2026.zip
+cd smoke_example_case_v3
 ```
 All Example Case data is now extracted to sub-folder `smoke_example_case_v3` that contains all input data and SMOKE run scripts
 
